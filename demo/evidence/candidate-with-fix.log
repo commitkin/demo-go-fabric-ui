@@ -1,0 +1,39 @@
+Independent local control • selected runner output
+go-fabric #303 against go-fabric-ui • historical replay
+Demo PR https://github.com/commitkin/demo-go-fabric/pull/1
+Base        b4426e0062719b4841daec55ac4d9f1118af94b2
+Head        7751db93a9b81cdef0643cfda2c8cc3b80b33826
+Test merge  b411ed307be479ce8fd4c121f63e94d6489d899c
+Merge tree  eaa5955543b064bbbac37e9624d7e988438ff1c6
+Consumer    3c5b37a0a9c83fd49160e59d811dc12753cefcce
+Command     go test -run '^TestThreadDatasetName$' ./fabricui/gofabric
+Go 1.27.5 bookworm • Linux amd64
+Input image configuration sha256:0a8feea804651ce50932b36253b27566fe2bdca8289455a324aae2da2375dbce
+
+Both producer ZIPs replace github.com/SukramJ/go-fabric at v0.13.3 in disposable
+consumer copies. The runner checks the installed contents against the ZIP.
+The sorted versions and checksums for 148 other modules have SHA-256
+e4a722bcc39ebc0055fe83316dab2162a1a949517c11259e784b8198f46b80a3
+The module count comes from the local graph audit with this fingerprint.
+
+The local Docker driver ran the merged runner's Go adapter on Linux amd64
+via Rosetta with the identical candidate source tree. Only the following
+import from https://github.com/thingfabric/go-fabric-ui/pull/20 was applied.
+No release bump or other edits from e7cac5a23f21821f957344e3553af5b5f63d2eca.
+The test file retained Git blob a5c6962eceea095b08530609d29b3495853f0a68.
+
+--- a/fabricui/gofabric/gofabric.go
++++ b/fabricui/gofabric/gofabric.go
+@@ -37 +37 @@
+-	"github.com/SukramJ/go-fabric/controller/thread"
++	"github.com/SukramJ/go-fabric/thread"
+
+COMMITKIN_PACKAGE {"artifact":"8a68c781268f6d8644f36ef22b16ac9b9d0fafa0a6bd76e3d6cd774dc17c5ffb","dependencies":"e4a722bcc39ebc0055fe83316dab2162a1a949517c11259e784b8198f46b80a3","installed":"8a68c781268f6d8644f36ef22b16ac9b9d0fafa0a6bd76e3d6cd774dc17c5ffb","selected_version":"v0.13.3"}
+COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+The result omits the import map. The test package resolved the new
+github.com/SukramJ/go-fabric/thread import from the candidate ZIP.
+TestThreadDatasetName passed once. No retries. This is a separate local
+control, outside the hosted comparison. An initial local archive extraction
+error occurred before testing and was resolved by using Git archives.
+The image configuration and prepared runtime fingerprints match the hosted
+run. Prepared filesystems were built separately and their fingerprints differ.

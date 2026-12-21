@@ -1,0 +1,60 @@
+Hosted Commitkin comparison • selected workflow output and recorded result
+go-fabric #303 against go-fabric-ui • historical replay
+Demo PR https://github.com/commitkin/demo-go-fabric/pull/1
+Base        b4426e0062719b4841daec55ac4d9f1118af94b2
+Head        7751db93a9b81cdef0643cfda2c8cc3b80b33826
+Test merge  b411ed307be479ce8fd4c121f63e94d6489d899c
+Merge tree  eaa5955543b064bbbac37e9624d7e988438ff1c6
+Consumer    3c5b37a0a9c83fd49160e59d811dc12753cefcce
+Command     go test -run '^TestThreadDatasetName$' ./fabricui/gofabric
+Go 1.27.5 bookworm • Linux amd64
+Input image configuration sha256:0a8feea804651ce50932b36253b27566fe2bdca8289455a324aae2da2375dbce
+
+Both producer ZIPs replace github.com/SukramJ/go-fabric at v0.13.3 in disposable
+consumer copies. The runner checks the installed contents against the ZIP.
+The sorted versions and checksums for 148 other modules have SHA-256
+e4a722bcc39ebc0055fe83316dab2162a1a949517c11259e784b8198f46b80a3
+The module count comes from the local graph audit with this fingerprint.
+
+GitHub App 2043789
+Check https://github.com/commitkin/demo-go-fabric/pull/1/checks?check_run_id=156819759625
+Workflow https://github.com/commitkin/demo-go-fabric-ui/actions/runs/50814236360 (attempt 1)
+Runner binary SHA-256 303a24a9cbad059e01d9125a49a9f2644bd1ac4c9e514043e05c713323fd8737
+commitkin: OK
+
+Base • one attempt, one test passed
+COMMITKIN_PACKAGE {"artifact":"9b6c0c54a9018280e0b1451fd68d4bea6ef4ee3003092428f9b2bbd7439a8dbe","dependencies":"e4a722bcc39ebc0055fe83316dab2162a1a949517c11259e784b8198f46b80a3","installed":"9b6c0c54a9018280e0b1451fd68d4bea6ef4ee3003092428f9b2bbd7439a8dbe","selected_version":"v0.13.3"}
+COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+The result above omits the baseline import map. The selected package
+github.com/SukramJ/go-fabric-ui/fabricui/gofabric resolved the direct import
+github.com/SukramJ/go-fabric/controller/thread from the base ZIP.
+
+Proposed merge • one attempt, zero tests executed
+COMMITKIN_PACKAGE {"artifact":"8a68c781268f6d8644f36ef22b16ac9b9d0fafa0a6bd76e3d6cd774dc17c5ffb","dependencies":"e4a722bcc39ebc0055fe83316dab2162a1a949517c11259e784b8198f46b80a3","installed":"8a68c781268f6d8644f36ef22b16ac9b9d0fafa0a6bd76e3d6cd774dc17c5ffb","selected_version":"v0.13.3"}
+COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream package load failed · github.com/SukramJ/go-fabric-ui/fabricui/gofabric · fabricui/gofabric/gofabric.go:37:2: cannot find module providing package github.com/SukramJ/go-fabric/controller/thread: import lookup disabled by -mod=readonly"]}
+
+Recorded failure
+Downstream package load failed · github.com/SukramJ/go-fabric-ui/fabricui/gofabric · fabricui/gofabric/gofabric.go:37:2: cannot find module providing package github.com/SukramJ/go-fabric/controller/thread: import lookup disabled by -mod=readonly [8f2c97cb8ddfb272f692781301e163785950ca12e17f1eb96d040ad4e22ed5f3]
+
+Verdict  regression / candidate_failed
+Retries  0
+The proposed source and ZIP both lack controller/thread. Go's package loader
+and go test agreed on the missing import and source position. Loading failed
+before the selected test could run. No assertion or compiler failure is claimed.
+
+Source mapping
+https://github.com/thingfabric/go-fabric/pull/303
+0cc5d3e2d7ebbf390f1165cd3bcdeb6b460585b9 → a0f512b158548dad5ae7c5b910ab0a97d9a8ac93
+The demo removes upstream workflows and Dependabot configuration. The head
+adds an empty commit to de2e3b78aef8ba28d6bff609a52199f507241a3c.
+Consumer source before https://github.com/thingfabric/go-fabric-ui/pull/20
+d4bd78a8470d2ca614f70131755b279e8722003f
+The demo replaces upstream automation with the Commitkin workflow and adds
+150 go.sum lines, retaining all 242 original lines. Source, tests and go.mod
+are unchanged. The runner pin was the only edit to the prior demo consumer.
+
+Excluded from the counts above
+The earlier green check 156647656890 used a different tree retaining ten stale
+files. Check 156651604360 on the corrected tree was neutral after setup failed
+with the older runner. That run recorded one baseline pass and no candidate
+attempt. Command verification and the local control are separate.
